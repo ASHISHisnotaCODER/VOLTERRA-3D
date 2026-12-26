@@ -1,0 +1,20 @@
+Run VOLTERRA from VS Code
+
+1. Install Node.js 24 LTS from https://nodejs.org/ and restart VS Code.
+2. Extract the whole ZIP. In VS Code, choose File > Open Folder and select the folder containing package.json and .vscode.
+3. Open Run and Debug, choose Run VOLTERRA, then press F5. The setup task runs npm install in this folder. The first run needs internet access.
+4. Use the Local address printed in the Debug Console if your browser doesn't open automatically. Press Shift+F5 to stop.
+
+Manual launch from Terminal > New Terminal in this folder
+
+npm ci
+npm run dev
+
+On Windows, use the following if PowerShell blocks npm.ps1
+
+npm.cmd ci
+npm.cmd run dev
+
+If the default development server reports a Turbopack error, try npm run dev -- --webpack instead. F5 already uses Webpack.
+
+The source code and third-party notices are included. See README.md for the engineering documentation.

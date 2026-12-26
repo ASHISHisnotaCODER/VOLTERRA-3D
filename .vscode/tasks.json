@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "VOLTERRA dependencies",
+      "type": "process",
+      "command": "npm",
+      "args": ["install", "--prefer-offline", "--no-audit", "--no-fund"],
+      "windows": {
+        "command": "cmd.exe",
+        "args": ["/d", "/c", "npm.cmd", "install", "--prefer-offline", "--no-audit", "--no-fund"]
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

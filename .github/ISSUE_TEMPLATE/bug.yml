@@ -1,0 +1,27 @@
+name: Bug report
+description: Report unexpected lab behavior. For vulnerabilities see SECURITY.md.
+body:
+- type: textarea
+  id: detail0
+  attributes:
+    label: Lab, browser, OS and WebGL availability
+  validations:
+    required: true
+- type: textarea
+  id: detail1
+  attributes:
+    label: Steps to reproduce including inputs and units
+  validations:
+    required: true
+- type: textarea
+  id: detail2
+  attributes:
+    label: Expected result
+  validations:
+    required: true
+- type: textarea
+  id: detail3
+  attributes:
+    label: Actual result
+  validations:
+    required: true

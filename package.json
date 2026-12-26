@@ -1,5 +1,8 @@
 {
   "name": "volterra",
+  "license": "MIT",
+  "homepage": "https://volterra-3-d.vercel.app/",
+  "repository": "github:ASHISHisnotaCODER/VOLTERRA-3D",
   "version": "1.0.0",
   "description": "Interactive educational power-system digital twin and electrical engineering laboratories",
   "scripts": {

@@ -1,8 +1,12 @@
 # VOLTERRA 3D
 
-**Visualize. Simulate. Engineer the Future of Energy.**
+[**Launch the live lab**](https://volterra-3-d.vercel.app/) · [Try Circuit Lab](https://volterra-3-d.vercel.app/#circuit-lab) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/ASHISHisnotaCODER/VOLTERRA-3D/issues/new/choose)
 
-An interactive educational electrical engineering lab built with Next.js, React, TypeScript, Three.js and Zustand. All core functions run locally in the browser. No account, API key, external asset service or physical equipment connection is needed.
+Explore a 3D power grid, simulate a substation fault, or wire a circuit and watch the meters respond. VOLTERRA runs in your browser without an account, API key or physical equipment.
+
+**First experiment** — Open Circuit Lab and double R1 from 1 kΩ to 2 kΩ. At 12 V, the current drops from 12 mA to 6 mA. Switch to **3D Board** to see the same circuit assembled.
+
+Built with Next.js, React, TypeScript, Three.js and Zustand.
 
 ![Command Centre](docs/command-centre.png)
 
@@ -105,3 +109,11 @@ The browser suite defaults to localhost:3000. Set URL to test a different local 
 ## Scope
 
 This is a simulated teaching platform. It has no industrial control connection or accredited validation. The city is a compact representation of a single aggregate feeder. Machines share stylized geometry, converters use simplified electrical schematics, and the protection and battery models are approximations. The simulation has no server history or multi-user accounts. See [model limits](docs/engineering.md) before interpreting results.
+
+## Join the project
+
+Help test keyboard navigation, add a circuit regression test or explain a model assumption. The [contributor guide](CONTRIBUTING.md) maps these tasks to files and walks through your first pull request. Please follow our [code of conduct](CODE_OF_CONDUCT.md) and report vulnerabilities [privately](SECURITY.md).
+
+## License
+
+Original project code and documentation are available under the [MIT License](LICENSE). Third-party dependencies and assets retain their own licenses. KiCad-derived meshes are covered by [CC BY-SA 4.0 with the KiCad library exception](scene/packages/LICENSE.md). See the [asset credits](scene/packages/ATTRIBUTION.md).

@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an experiment or improvement.
+body:
+- type: textarea
+  id: detail0
+  attributes:
+    label: What should a learner be able to do?
+  validations:
+    required: true
+- type: textarea
+  id: detail1
+  attributes:
+    label: Proposed interaction or calculation
+  validations:
+    required: true
+- type: textarea
+  id: detail2
+  attributes:
+    label: How would we verify the result?
+  validations:
+    required: true

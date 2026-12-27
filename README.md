@@ -27,7 +27,41 @@ Open [localhost:3000](http://localhost:3000). For a production server, run `npm 
 4. In **Scenario Library**, compare a preset against current conditions, save a local snapshot, try a scored challenge, download the grid history or print the view. Presets, snapshots and challenges begin new runs. Export a run before resetting it.
 5. In the command centre, open **Historical trends** and use the chart title to change metrics. Use the separate interval selector for 1, 5 or 15 minutes. Hover for readings.
 
-Space toggles playback outside form controls. Home returns to the city, Escape closes overlays and ? opens graphics settings. The menu at the top left includes the laboratories, engineering worksheets, SCADA, profile and project case study. VOLT AI is a local keyword and rule-based guide.
+The menu at the top left includes the laboratories, engineering worksheets, SCADA, profile and project case study. VOLT AI is a local keyword and rule-based guide.
+
+## Keyboard shortcuts
+
+### Playback and navigation
+
+| Key | Action |
+| --- | --- |
+| Space | Pause or resume the simulation |
+| Home | Return to the Command Centre |
+| ? | Open Settings |
+| Escape | Close overlays, leave the expanded view and clear the selection |
+
+When an input, text area, button or select has focus, it takes priority
+over Space, Home and ?. Escape still closes overlays.
+
+### 3D camera
+
+Tab to a camera button and press Enter or Space to activate it. Use
+**Zoom in**, **Zoom out** or **Reset camera**. Open **Isometric** or
+**Top view** to switch views or save a camera position. **Recall camera**
+appears after you save one. Escape closes the view menu.
+
+### Circuit Lab editing
+
+| Key | Action |
+| --- | --- |
+| Enter | Select a focused part or connect a focused terminal |
+| R | Rotate the selected part a quarter turn, except Ground |
+| Delete | Remove the selected part |
+| Ctrl+Z or Cmd+Z | Undo an edit |
+| Escape | Cancel wiring and return to the selection tool |
+
+The editor ignores these window shortcuts while you edit an input,
+text area or select. Use the toolbar's Redo button to restore an edit.
 
 ## Circuit Lab
 
@@ -36,7 +70,7 @@ Open **Circuit Lab** or use [the direct route](http://localhost:3000/#circuit-la
 ![Schematic and component inspector](docs/circuit-lab.png)
 
 - Click a part in the library or drag it into the drawing. Click two terminals to make a connection. Click a wire to remove it. Wires meet electrically at connected terminals. Crossings do not create junctions.
-- Select a symbol to edit its value. **R** rotates the selection, **Delete** removes it, and **Ctrl/Cmd+Z** undoes an edit. Hold Shift with the undo shortcut to redo. Scroll to zoom, drag the background to pan, or use the fit control.
+- Select a symbol to edit its value. See [Circuit Lab editing](#circuit-lab-editing) for shortcuts. Scroll to zoom, drag the background to pan, or use the fit control.
 - **3D Board** shows the same parts and electrical state. Drag to orbit, scroll to zoom, and pick a part to inspect its measurements. The expand button on the package opens a larger view with credits. Systems without WebGL 2 show static package renders of representative values and a fixed board layout.
 - Board traces follow schematic routes. The teaching layout does not check physical clearances, copper routing, insulation, component ratings, or manufacturing rules. The resistor uses four color bands for positive values expressible with two significant digits and a supported multiplier. The gold band is illustrative. The solver uses the entered resistance exactly.
 

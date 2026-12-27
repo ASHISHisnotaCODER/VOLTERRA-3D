@@ -31,7 +31,7 @@ Space toggles playback outside form controls. Home returns to the city, Escape c
 
 ## Circuit Lab
 
-Open **Circuit Lab** or use [the direct route](http://localhost:3000/#circuit-lab). Choose one of six experiments in the schematic toolbar. In the initial 12 V circuit, changing R1 from 1,000 Ω to 2,000 Ω halves the ammeter reading from 12 mA to 6 mA.
+Open **Circuit Lab** or use [the direct route](http://localhost:3000/#circuit-lab). Choose one of six experiments in the schematic toolbar. In the initial 12 V circuit, changing R1 from 1,000 Ω to 2,000 Ω halves the ammeter reading from 12 mA to 6 mA. See the [worked Ohm’s law examples](docs/engineering.md#worked-examples-ohms-law) for current and resistor-power calculations.
 
 ![Schematic and component inspector](docs/circuit-lab.png)
 

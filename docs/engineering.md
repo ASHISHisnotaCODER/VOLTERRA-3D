@@ -69,6 +69,26 @@ The Circuit Lab uses the same circuit graph for the schematic, instrument displa
 
 For a single series R–C or R–L branch driven by a DC step with zero initial energy, the waveform is the final value multiplied by 1 − exp(−t/τ), with τ = RC or L/R. C is entered in μF and L in mH. Other circuits receive DC analysis only. The board is designed for small teaching networks.
 
+### Worked examples: Ohm's law
+
+These are simulated classroom examples. In Circuit Lab, choose **Ohm’s law**, reset the experiment, and select the resistor R1. The DC source V1 is 12 V. The DC operating point panel shows Supply, Current, Power and Equivalent R; the ideal ammeter adds no model resistance.
+
+**Example 1 — R1 = 1 kΩ (1,000 Ω)**
+
+- Current: I = V / R = 12 V / 1,000 Ω = 0.012 A = 12 mA.
+- Resistor power: P = V × I = 12 V × 0.012 A = 0.144 W = 144 mW.
+- The panel reads 12 V, 12 mA, 144 mW and 1 kΩ.
+
+**Example 2 — R1 = 2 kΩ (2,000 Ω)**
+
+Change the selected resistor's Component value to 2000 Ω in the Inspector; keep V1 at 12 V.
+
+- Current: I = V / R = 12 V / 2,000 Ω = 0.006 A = 6 mA.
+- Resistor power: P = V × I = 12 V × 0.006 A = 0.072 W = 72 mW.
+- The panel reads 12 V, 6 mA, 72 mW and 2 kΩ.
+
+At fixed voltage, doubling the resistance halves both the current and the resistor power. In these ideal circuits the source supplies exactly the power dissipated by R1.
+
 ## Evaluation
 
 Tests check conservation against a separate AC identity, integration limits, regenerative braking, switching invariants, motor speeds, converter gains, alarm transitions, validation and known circuit solutions. Scores are measured progress from baseline toward the stated challenge threshold, clamped between 0 and 100. The diagnosis task uses an exact categorical match. These checks establish internal consistency for the cases covered.

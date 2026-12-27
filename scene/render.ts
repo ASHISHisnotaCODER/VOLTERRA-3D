@@ -412,8 +412,10 @@ export function mount(
           }
           used.push({ x, y, r });
         }
+        // Keep the full city label inside the view while its anchor is visible.
+        const labelX = city ? Math.max(r, Math.min(x, w - r)) : x;
         el.style.transform =
-          'translate(' + x + 'px,' + y + 'px) translate(-50%,0)';
+          'translate(' + labelX + 'px,' + y + 'px) translate(-50%,0)';
         el.style.visibility =
           x < 28 || x > w - 28 || y < 0 || y > h - 23 ? 'hidden' : 'visible';
       });

@@ -25,6 +25,29 @@ try {
   );
   assert.equal(await page.locator('.anchors button').count(), 8);
   if (process.env.CAPTURE) await page.screenshot({ path: process.env.CAPTURE });
+  await page.setViewportSize({ width: 360, height: 840 });
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  // One zoom step takes Industrial off screen but leaves Residential at the edge.
+  const labels = page.locator('.anchors');
+  await labels
+    .getByText('Industrial', { exact: true })
+    .waitFor({ state: 'hidden' });
+  await labels.getByText('Residential', { exact: true }).waitFor();
+  assert.deepEqual(
+    await labels.locator('button:visible').evaluateAll((buttons) =>
+      buttons
+        .filter((button) => {
+          const box = button.getBoundingClientRect();
+          const bounds = button.parentElement.getBoundingClientRect();
+          return box.left < bounds.left || box.right > bounds.right;
+        })
+        .map((button) => button.textContent),
+    ),
+    [],
+    'Equipment labels clipped by the Command Centre after zooming',
+  );
+  await page.getByRole('button', { name: 'Reset camera' }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page
     .locator('.anchors')
     .getByText('Substation', { exact: true })

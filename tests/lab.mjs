@@ -31,7 +31,12 @@ try {
     await p.screenshot({ path: process.env.CAPTURE + '.png' });
   const current = () => p.locator('.readings b').nth(1).innerText();
   assert.equal(await current(), '12 mA');
-  await p.getByLabel('Component value').fill('2000');
+  const valueField = (name) =>
+    p.getByRole('spinbutton', { name, exact: true });
+  await p.getByLabel('Select V1', { exact: true }).press('Enter');
+  assert.equal(await valueField('Voltage V').inputValue(), '12');
+  await p.getByLabel('Select R1', { exact: true }).press('Enter');
+  await valueField('Resistance Ω').fill('2000');
   assert.equal(await current(), '6 mA');
   await button('Undo');
   assert.equal(await current(), '12 mA');

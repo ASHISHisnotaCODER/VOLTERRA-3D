@@ -861,7 +861,6 @@ function Lab() {
                   <input
                     type="number"
                     step="any"
-                    aria-label="Component value"
                     value={selected.value}
                     onChange={(e) => edit({ value: +e.target.value })}
                   />

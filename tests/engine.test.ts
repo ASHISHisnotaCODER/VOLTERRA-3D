@@ -123,6 +123,27 @@ test('MNA power balance, equivalent resistance and transient time constants', ()
   assert.throws(() => solve(parts, []));
   assert.throws(() => solve(parts, [...wires, [0, 1]]));
 });
+test('12 V with two 1 kΩ resistors draws 6 mA in series and 24 mA in parallel', () => {
+  // The solver returns amperes; a 1 nA absolute tolerance allows
+  // floating-point roundoff without hiding milliamp-scale errors.
+  const tolerance = 1e-9;
+  for (const [id, total, branch] of [
+    [2, 0.006, 0.006],
+    [3, 0.024, 0.012],
+  ]) {
+    const { parts, wires } = experiment(id);
+    const result = solve(parts, wires);
+    const source = result.rows.filter((row) => row.type === 'Source');
+    const resistors = result.rows.filter((row) => row.type === 'Resistor');
+
+    assert.equal(source.length, 1);
+    assert.equal(source[0].value, 12);
+    assert.deepEqual(resistors.map((row) => row.value), [1000, 1000]);
+    // Source current is negative because the source supplies the load.
+    near(source[0].i, -total, tolerance);
+    for (const resistor of resistors) near(resistor.i, branch, tolerance);
+  }
+});
 test('SCADA overload rule asserts and clears automatically', () => {
   sim().reset({ loading: 155 });
   assert.ok(

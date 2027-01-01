@@ -103,10 +103,53 @@ test('calculator input validation', () => {
   assert.ok(isNaN(calculate(2, ['10', '5'])));
 });
 test('inverse-time protection and converter gains', () => {
-  assert.ok(relayTime(0, 500, 1500, 0.1) < relayTime(0, 500, 600, 0.1));
-  assert.equal(relayTime(0, 500, 300, 0.1), Infinity);
-  near(converter(3, 24, 10, 2, 0.5, 500, 2).dc, 12);
-  near(converter(4, 24, 10, 2, 0.5, 500, 2).dc, 48);
+  for (const el of [0, 1]) {
+    const tms = 0.2;
+    const expectedAt2x = (0.14 * tms) / (2 ** 0.02 - 1);
+    near(relayTime(el, 500, 1000, tms), expectedAt2x);
+    assert.ok(relayTime(el, 500, 1500, 0.1) < relayTime(el, 500, 600, 0.1));
+    assert.equal(relayTime(el, 500, 500, 0.1), Infinity);
+    assert.equal(relayTime(el, 500, 300, 0.1), Infinity);
+  }
+
+  for (const el of [2, 5]) {
+    near(relayTime(el, 100, 150, 0.25), 0.25);
+    assert.equal(relayTime(el, 100, 100, 0.25), Infinity);
+    assert.equal(relayTime(el, 100, 80, 0.25), Infinity);
+  }
+
+  for (const el of [3, 4]) {
+    near(relayTime(el, 50, 40, 0.3), 0.3);
+    assert.equal(relayTime(el, 50, 50, 0.3), Infinity);
+    assert.equal(relayTime(el, 50, 60, 0.3), Infinity);
+  }
+
+  const u = 100;
+  const d = 0.25;
+  const f = 2;
+  near(converter(0, u, 10, f, d, 500, 2).dc, u / Math.PI);
+  near(converter(1, u, 10, f, d, 500, 2).dc, (2 * u) / Math.PI);
+  near(converter(2, u, 10, f, d, 500, 2).dc, (2 * u) / Math.PI);
+  near(converter(3, u, 10, f, d, 500, 2).dc, u * d);
+  near(converter(4, u, 10, f, d, 500, 2).dc, u / (1 - d));
+  near(converter(5, u, 10, f, d, 500, 2).dc, (-u * d) / (1 - d));
+
+  for (let k = 0; k <= 8; k++) {
+    const res = converter(k, u, 10, f, d, 500, 2);
+    assert.equal(res.samples.length, 601);
+    for (const s of res.samples) {
+      assert.ok(Number.isFinite(s.input));
+      assert.ok(Number.isFinite(s.pulse));
+      assert.ok(Number.isFinite(s.out));
+    }
+    assert.ok(res.ripple >= 0);
+    const expectedMs = k < 3 || k === 6 || k === 7 ? 40 : 4 / f;
+    near(res.ms, expectedMs);
+    if (k === 6 || k === 7) {
+      assert.ok(res.samples.some((s) => s.out < 0));
+      assert.ok(res.samples.some((s) => s.out > 0));
+    }
+  }
 });
 test('MNA power balance, equivalent resistance and transient time constants', () => {
   for (let i = 0; i < 6; i++) {

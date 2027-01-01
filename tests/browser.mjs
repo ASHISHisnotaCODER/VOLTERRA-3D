@@ -32,6 +32,51 @@ try {
   await check();
   await click('Pause simulation');
   await click('Resume simulation');
+  await p.evaluate(() => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', bubbles: true, cancelable: true }),
+    );
+  });
+  await p.getByRole('button', { name: 'Resume simulation', exact: true }).first().waitFor();
+  await p.evaluate(() => {
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', bubbles: true, cancelable: true, repeat: true }),
+    );
+  });
+  assert.equal(
+    await p.getByRole('button', { name: 'Resume simulation', exact: true }).count(),
+    1,
+    'Repeated Space keydown must not resume a paused simulation',
+  );
+  await p.evaluate(() => {
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', bubbles: true, cancelable: true }),
+    );
+  });
+  await p.getByRole('button', { name: 'Pause simulation', exact: true }).first().waitFor();
+  await p.evaluate(() => {
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', bubbles: true, cancelable: true, repeat: true }),
+    );
+  });
+  assert.equal(
+    await p.getByRole('button', { name: 'Pause simulation', exact: true }).count(),
+    1,
+    'Repeated Space keydown must not pause a running simulation',
+  );
+  await p.getByRole('button', { name: 'Pause simulation', exact: true }).first().focus();
+  await p.evaluate(() => {
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', bubbles: true, cancelable: true }),
+    );
+  });
+  assert.equal(
+    await p.getByRole('button', { name: 'Pause simulation', exact: true }).count(),
+    1,
+    'Space on a focused button must not toggle via the global key handler',
+  );
   await nav('Substation Simulator');
   await click('Open isolator');
   await p.getByText(/Interlocked/).waitFor();

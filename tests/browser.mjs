@@ -96,6 +96,12 @@ try {
       await click('Toggle navigation');
       await nav('Command Centre');
       await check();
+      assert.ok(
+        await p
+          .locator('.dashboard .viewport')
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+        `Equipment controls overflow the Command Centre at ${width}px`,
+      );
     }
   }
   assert.deepEqual(errors, []);

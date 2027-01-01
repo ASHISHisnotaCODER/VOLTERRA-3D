@@ -11,6 +11,7 @@ import {
 import { sim, control, scenarios } from '../models/store';
 import { calculate, formulas, relayTime, converter } from '../models/equations';
 import { experiment, solve } from '../models/circuit';
+import { spaceTogglesPause } from '../models/keyboard';
 function near(a: number, b: number, tol = 1e-7) {
   assert.ok(Math.abs(a - b) < tol, a + ' differs from ' + b);
 }
@@ -94,6 +95,12 @@ test('switch interlocks, clock, pause and reset', () => {
   sim().reset();
   assert.deepEqual(sim().p, initial);
   assert.equal(sim().rate, 1);
+});
+test('repeated Space keydown events do not toggle pause again', () => {
+  const key = (code: string, repeat: boolean) => ({ code, repeat });
+  assert.equal(spaceTogglesPause(key('Space', false)), true);
+  assert.equal(spaceTogglesPause(key('Space', true)), false);
+  assert.equal(spaceTogglesPause(key('Enter', false)), false);
 });
 test('calculator input validation', () => {
   for (const [i, f] of formulas.entries())

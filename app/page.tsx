@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { sim, useSim, control, fmt, stamp } from '../models/store';
 import { grid } from '../models/physics';
+import { spaceTogglesPause } from '../models/keyboard';
 import Metrics from '../components/Metrics';
 import Scene from '../components/Scene';
 import { Btn, Modal, Select, Trend, Values } from '../components/shared';
@@ -177,7 +178,7 @@ export default function App() {
         return;
       if (e.code === 'Space') {
         e.preventDefault();
-        control({ running: !sim().running });
+        if (spaceTogglesPause(e)) control({ running: !sim().running });
       }
       if (e.key === '?') open('Settings');
       if (e.key === 'Home') go(nav[0]);

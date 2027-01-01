@@ -183,6 +183,7 @@ function Electronics() {
 function Protection() {
   const { p, set, log, operate } = useSim(),
     [id, choose] = useState(0);
+  const [testResult, announceResult] = useState({ text: '', revision: 0 });
   const [name, field, unit, , , principle] = mechanisms[id];
   const time = relayTime(id, p.pickup, p.testI, p.multiplier),
     max = [5000, 500, 800, 50, 55, 180][id];
@@ -274,27 +275,41 @@ function Protection() {
           className="primary"
           onClick={() => {
             if (!p.breaker) {
+              announceResult((previous) => ({ ...previous, text: '' }));
               operate('breaker');
               return;
             }
-            set(
-              { breaker: !isFinite(time) },
+            const note =
               name +
-                (isFinite(time)
-                  ? ' · simulated trip after ' + fmt(time, 3) + ' s'
-                  : ' · below pickup'),
-            );
+              (isFinite(time)
+                ? ' · simulated trip after ' + fmt(time, 3) + ' s'
+                : ' · below pickup');
+            set({ breaker: !isFinite(time) }, note);
+            announceResult((previous) => ({
+              text: note,
+              revision: previous.revision + 1,
+            }));
           }}
         >
           {p.breaker ? 'Run protection test' : 'Reclose breaker'}
         </button>
-        {sim().notice && <p>{sim().notice}</p>}
+        <p className="live-notice" role="status">
+          {sim().notice}
+        </p>
         <small>
           Educational secondary injection. The calculated delay is logged
           immediately. Clear any active feeder fault in the substation
           simulator.
         </small>
       </div>
+      <p
+        className="live-result"
+        role="status"
+        aria-label="Protection test result"
+      >
+        {/* Replace the child on every test, even when its result is unchanged. */}
+        <span key={testResult.revision}>{testResult.text}</span>
+      </p>
     </div>
   );
 }

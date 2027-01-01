@@ -177,6 +177,7 @@ export default function App() {
         return;
       if (e.code === 'Space') {
         e.preventDefault();
+        if (e.repeat) return;
         control({ running: !sim().running });
       }
       if (e.key === '?') open('Settings');

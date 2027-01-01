@@ -796,9 +796,10 @@ function Lab() {
               {result ? 'Solved' : 'Check circuit'}
             </small>
           </div>
-          {error ? (
-            <p>{error}</p>
-          ) : (
+          <p className="live-notice" role="alert">
+            {error}
+          </p>
+          {!error && (
             <div className="readings">
               {Object.entries({
                 Supply: source ? value(source.v, 'V') : '—',

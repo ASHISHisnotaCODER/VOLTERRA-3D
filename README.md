@@ -127,6 +127,7 @@ npm run build
 npm start
 # In a second terminal with Chromium installed
 CHROME=/usr/bin/chromium npm run browser
+CHROME=/usr/bin/chromium node tests/live-regions.mjs
 CHROME=/usr/bin/chromium node tests/webgl.mjs
 CHROME=/usr/bin/chromium node tests/lab.mjs
 NOGL=1 CHROME=/usr/bin/chromium node tests/lab.mjs

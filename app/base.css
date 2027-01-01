@@ -996,6 +996,20 @@ textarea {
 .stack p {
   font-size: 13px;
 }
+/* Keep empty notices and the nonvisual test result mounted without affecting layout. */
+.live-notice:empty,
+.live-result {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.live-result {
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .danger {
   color: #ff918d;
   background: #401f29;
